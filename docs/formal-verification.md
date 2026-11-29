@@ -207,6 +207,19 @@ a rule for deterministic errors, not for composing confidence levels. A useful c
 therefore preserves attribution, path and scope, not a global “equivalent”
 flag.
 
+The library also needs to say what **all the passes leave unconstrained**.
+As a deliberate mixed-regime fixture, let x and y be dimensionless controls
+and F_λ(x,y) = F₀(x,y) + λxy. Every λ passes the full x = 0 and y = 0 axes,
+yet at x = y = 1/2 the discrepancy is λ/4. Two independently successful
+limits need not constrain their interaction. This is an exact coverage gap,
+not a failure of the model. A useful next experiment varies both controls
+and forecasts the uncertainty and cost needed to identify a scientifically
+meaningful λ. A family with λ arbitrarily close to zero cannot be
+uniformly distinguished at finite precision. Reserve equivalence claims
+for proven observational equality under the stated model, or an uncertainty
+region lying wholly inside a prespecified meaningful equivalence tolerance
+at stated coverage. Failure to distinguish is neither.
+
 ### Gate the first implementation on an informative failure
 
 Implement nothing in this proposal. If selected later, use a small
