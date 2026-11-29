@@ -2,10 +2,293 @@
 
 Exploratory design note · 29 November 2026 · No implementation or roadmap change.
 
-**Recommendation:** start with a claim-by-claim audit and an independently
-checkable numerical certificate for one existing experiment. Then try comparing
-two models on a shared observable. Build the reusable checks from those cases,
-not a generic verifier that promises to pass or fail entire papers.
+**Recommendation:** build a small library of regime-scoped recovery
+contracts. A candidate theory should explain what established behaviour it
+recovers, what it cannot yet be compared against, and which measurements
+could distinguish it. Start with two contrasts that can fail for different
+reasons, not with an attempt to formalise all of physics.
+
+## 0. Invert the starting point: recover what physics already gets right
+
+**A new theory owes a recovery argument, not a proof of nature from first
+principles.** Start with reliable, scoped results and work backwards: what
+must a candidate reproduce, in which variables and regimes, with what accuracy?
+The rules of the checker can still be foundational. The *direction of the
+research* is from dependable phenomena and effective models towards candidate
+explanations. Recovering the registered observables does not require
+copying an incumbent's ontology, coordinates or untested extrapolations.
+Demand recovery of specific theory structure only where that obligation is
+explicitly justified. This is not a claim about how all Lean developments work:
+[Physlib's existing strategy](https://arxiv.org/abs/2603.08139v2) already
+formalises physics from useful intermediate starting points.
+
+Call the reusable entries **recovery contracts**. “Axiom” is appropriate only
+when a statement really is assumed in a derivation. A contract can instead
+contain three differently qualified objects:
+
+| Object | Example | Evidence and use |
+| --- | --- | --- |
+| Conditional mathematical result | Newtonian acceleration in a declared weak-field, slow-motion approximation | Proof under declared assumptions; reused without repeating the proof. |
+| Effective-model benchmark | Spherical exterior gravity on a bounded weak-field domain | Published model, parameter conventions and quantitative domain/accuracy contract; can be revised. |
+| Empirical anchor | Cassini radio-tracking result under its observation/fit model | Versioned data or source summary, observation operator, likelihood or uncertainty and nuisance treatment. Not a premise asserting nature is exactly equal to its central value. |
+
+Keep three artefacts separate: a **contract** supplied by the library; an
+**adapter** by which a candidate derives a shared observable, with units,
+frames and domain; and a **certificate or evidence report** for the pair.
+An adapter maps the candidate's parameter space into the anchor's observable
+space. In the other direction, it pulls a tolerance set or likelihood back
+onto the candidate's parameters. Build the required tests backwards from
+predeclared phenomena; do not merely check the claims a candidate volunteers.
+For a local recovery check, one possible contract is
+
+> On a predeclared domain D and for declared admissible parameter values, the
+> candidate's observable, after the reviewed bridge, differs from the
+> effective reference by at most ε_R(x), in a stated norm or distance.
+
+The certificate can be asymptotic (with explicit quantities held fixed and
+assumptions on the approach to the limit), finite-domain, or both. A proof
+that the limit is right tells us nothing by itself about the error at a
+particular finite scale. A result on one path through a multiscale limit
+does not establish uniform recovery. Regimes overlap and need not be nested.
+For example, in local inertial coordinates the metric is Minkowskian and
+its first derivatives vanish at an event, but finite tidal effects remain.
+Special relativity applies throughout a genuinely flat spacetime in the
+appropriate coordinates, not throughout arbitrary finite curved regions. Newtonian
+motion is a different weak-field/slow-motion limit. A real near-Earth
+measurement also depends on rotation, altitude, mass distribution, tides
+and the instrument: do not turn a spherical idealisation into an exact
+measured g.
+
+### A worked contract: a finite Newtonian recovery check from GR
+
+Take the exact exterior Schwarzschild solution for a spherical, isolated
+mass and a **static** observer at areal radius r. This is the magnitude
+of the support acceleration (what the static observer's accelerometer
+reads), not the proper acceleration of a freely falling body, which is zero.
+Set x = 2GM/(rc²) and lapse N = sqrt(1 − x). The proper radial distance
+satisfies dℓ = dr/N, so the static support acceleration is
+a_GR = c² d(log N)/dℓ = c² dN/dr = (GM/r²)/N. Compare the same idealised
+magnitude with a_N = GM/r². For M > 0 and 0 < x ≤ δ < 1, monotonicity
+gives (with x = 0 understood as the continuous limit of the ratio)
+
+    0 ≤ a_GR/a_N − 1 ≤ (1 − δ)^(-1/2) − 1.
+
+For example, δ = 10⁻⁶ gives a relative bound below 5.00001 × 10⁻⁷.
+This is a finite-domain bound under a reviewed observable mapping, not a
+claim about measurement uncertainty or all Newtonian dynamics. Check
+x outside the domain as a refusal, not as a GR failure. Comparing this
+with an orbit or an accelerometer in free fall would be a bridge error.
+
+Now add a constraint that the same Newtonian recovery does not settle.
+In the standard static, weak-field parametrised post-Newtonian metric,
+the leading g_tt potential fixes slow-body Newtonian motion while γ
+controls spatial curvature per unit mass. With u = GM/(ρc²), isotropic
+radial coordinate ρ, and common metric coupling for matter and light, a null
+trajectory has c dt = [1 + (1+γ)u + O(u²)] dℓ. At fixed leading geometry and
+mass calibration, γ = 0 can pass the slow-body check but yields half GR's
+leading gravitational light-time excess. An explicit negative fixture is
+the static metric ds² = −exp(−2u)c²dt² + dℓ² with Euclidean spatial geometry.
+Its lapse exp(−u) gives exactly GM/ρ² for static support, so it also passes
+that finite recovery contract. Its γ is zero. This is a kinematic test
+fixture, not a vacuum GR solution or a complete replacement theory. [Cassini](https://doi.org/10.1038/nature01997)
+actually tracked a **two-way radio frequency shift** near conjunction; the
+inferred γ − 1 = (2.1 ± 2.3) × 10⁻⁵ is conditional on the fit. The
+[light-time analysis](https://tf.nist.gov/general/pdf/2453.pdf) also shows
+why one must budget geometry-enhanced higher-order corrections rather
+than assuming every term of order u² is negligible. Do not compare the
+toy leading delay directly to the tracking data. A dispersive, screened
+or non-PPN candidate needs its own observable mapping; it is unassessed,
+not automatically excluded. “Recovers Newton” and “recovers weak-field
+observations” are different promises.
+
+A second negative fixture has a correct asymptote and the *wrong finite
+behaviour*. For an ideal point-source potential
+Φ = −GM[1+α exp(−r/λ)]/r, the fractional correction to the signed inward
+force, with fixed calibrated GM, is α(1+r/λ) exp(−r/λ). At fixed finite α and
+λ > 0 it vanishes as r/λ tends to infinity, yet at r = λ
+it is 2α/e, about 7.36% for α = 0.1. At small r/λ the leading correction can
+instead masquerade as a rescaling of GM: matching the *shape* is not
+matching the absolute calibration. [Actual submillimetre experiments](https://arxiv.org/abs/2002.11761)
+measure torque from extended patterned masses, not this ideal point-force
+curve. Admit the symbolic recovery test; refuse the experimental transfer
+until an apparatus response is supplied.
+
+### What it means to satisfy many anchors
+
+- **Compare like with like.** A source may publish a fitted summary rather
+  than raw data. Preserve the release, units and axes, calibration, selection,
+  model used for compression, declared exclusions and independence assumptions.
+  Carry numerical, truncation and mapping error separately from statistical
+  noise; propagate bounded unknown signs conservatively absent independence.
+  For example, [Planck's H₀ = 67.4 ± 0.5 km/s/Mpc](https://arxiv.org/abs/1807.06209)
+  is a base-ΛCDM-conditioned inference, not a model-independent observation
+  a replacement cosmology must reproduce. Use an applicable CMB likelihood
+  and forward model instead. Do not count that derived H₀ and the parent
+  likelihood as independent evidence.
+- **State the quantifier before fitting.** A uniform recovery theorem,
+  existence of a viable parameter point, and robustness across plausible
+  parameter values are different. For one theory with globally shared
+  parameters, seek a common setting across the applicable contracts, or
+  compare predictive likelihood with the same parameter/nuisance model.
+  Do not fit each anchor with a separate value and call that a joint pass.
+  Environment-dependent parameters are allowed only through a declared
+  theory mapping with its own testable consequences.
+- **Separate compatibility from discrimination.** With scoped, comparable
+  observations, use a prespecified fit or prediction check with covariance,
+  nuisance parameters and explicit calibration/evaluation separation. An
+  exact or certified conflict with a mathematical recovery obligation is not
+  the same as statistical tension. Overlap of marginal bands is not a joint
+  compatibility test; correlated errors can make a contrast more or less
+  informative. Dependent summaries cannot be counted as separate votes.
+  A candidate can pass the catalogue and still be underdetermined. Ask where
+  two viable candidates diverge *after* nuisance effects and numerical
+  uncertainty, then ask if a feasible observation achieves prespecified power.
+- **Expose coverage instead of saying “all measurements”.** Declare the
+  retrieved applicable contracts, unimplemented bridges, excluded regimes,
+  dataset ancestry and whether a test was held out. Declare the candidate's
+  claimed scope before testing. An explicitly low-energy effective model
+  need not address the early universe; a purported unification that omits a
+  covered, established sector is incomplete, even if what it does cover passes. Return a witness or parameter exclusion only at the granularity supported by the evidence.
+  Maintain superseded versions and conflicting observational anchors with
+  provenance; never use disputed estimates as hard universal constraints.
+
+For a minimal joint-compatibility check, after defining the data and
+error convention, let A_i be the set of shared theory and calibration
+parameters for which anchor i passes its prespecified test. Private
+nuisance variables may be treated inside their own anchors under the
+declared procedure. A genuinely shared nuisance must stay in the common
+witness until after joining the constraints; separately profiling it for
+each anchor can produce a spurious pass. Reporting each A_i as nonempty is not the same as
+showing their intersection is nonempty. For instance, two hypothetical
+anchors for the same constant θ might restrict it to [0.9, 1.1] and
+[1.9, 2.1]; each is individually satisfiable and no common θ satisfies
+both. This is an exact statement about two declared acceptance sets,
+**not** a globally calibrated rejection probability. The anchors could
+be in tension with each other, or share a mismodelled calibration. For
+example, repeating the same source in two summaries does not reduce
+its uncertainty by sqrt(2). Estimate joint significance only under an
+explicit, validated joint observation model. A failed optimiser is not
+a family exclusion: a trial point gives an *upper* bound on the best
+achievable discrepancy. To exclude the whole admissible family by a
+threshold requires a valid *lower* bound exceeding it or an equivalent
+calibrated procedure.
+
+A complementary Gaussian fixture has independent measurements y = (0, 2)
+with σ = 0.1 each, both predicted to have one common mean θ. Per-anchor
+fits are perfect; the joint minimum is χ² = 200 at θ = 1. The contrast
+cancels any common additive offset. If instead each prediction can carry
+a separate deterministic error of up to b, the least possible
+standardised contrast discrepancy is max(0, 2 − 2b)/sqrt(0.02).
+This is a regression case under declared assumptions, not a general
+threshold for real observations. Multiple marginal intervals also do
+not define a globally calibrated test.
+
+A one-number example makes the distinction concrete. For a fixed candidate
+parameter point, suppose a calibrated measurement is Gaussian with known
+σ, and an additive systematic is only bounded by B. If the exact prediction
+lies within ε of the numerical output μ̂, the smallest residual allowed by
+these two bounds is max(0, |y − μ̂| − B − ε). A two-sided Gaussian threshold
+applied to that worst-case-for-rejection residual is conservative under the
+stated assumptions: rejecting despite the allowance implies rejecting at
+the true admissible mean as well. This is a rule for one prespecified
+observation and fixed theory point, not a fitted-model or multiple-test
+p-value. B and ε are bounds, not independent Gaussian variances to add
+in quadrature. A vector case needs covariance, shared nuisance variables
+and a valid inference or optimisation procedure.
+
+Likewise, bounded approximation is not transitive at a fixed threshold.
+If A is within ε₁ of B and B within ε₂ of C under the *same* metric and
+on a compatible domain, the direct bound is at best ε₁ + ε₂ absent
+additional information. Nontrivial observable maps require their own
+stability bounds before these errors can be combined. For a mapping with
+Lipschitz bound L on the relevant common domain, a propagated error is at
+most L times the upstream bound plus the stated downstream bound. This is
+a rule for deterministic errors, not for composing confidence levels. A useful catalogue
+therefore preserves attribution, path and scope, not a global “equivalent”
+flag.
+
+### Gate the first implementation on an informative failure
+
+Implement nothing in this proposal. If selected later, use a small
+handwritten manifest first: a few small gravity contracts and one real cosmology experiment. A useful first report should distinguish:
+
+| Trial | Expected output |
+| --- | --- |
+| Schwarzschild static support, matched Newtonian reference, x ≤ δ | Bounded recovery on exactly that domain, not a numerical orbit or terrestrial measurement test. |
+| Static exponential lapse with flat spatial geometry, γ = 0 | Newtonian anchor passes; the leading light-time prediction differs. The Cassini score is only meaningful after the tracking/data bridge is admitted. |
+| Point-force model submitted directly against a torsion-balance release | Refuse experimental comparison and identify the missing torque forward model; retain the meaningful analytic limit check. |
+| Two separately fitted but incompatible toy parameter sets | No joint witness at the declared threshold. Do not assign a p-value without a joint sampling model. |
+| DESI model with a missing ruler/axis bridge | Preserve the realizable geometry check and block the actual BAO score. With the bridge supplied, report conditional compatibility or tension, not validation of the early-universe theory. |
+
+Measure whether the audit catches deliberate wrong bridges and shared-nuisance
+fixtures without falsely rejecting an out-of-scope model. Freeze the list of
+obligations from the claimed phenomena before inspecting a candidate's outputs;
+otherwise it can appear strong by only reporting what it can compute. Report
+the coverage list and status per anchor, not a percentage-of-physics score.
+
+**First real cosmology contract: prove what DESI BAO cannot identify.** In a
+flat FLRW distance-ratio bridge with fixed positive dimensionless E(z) and
+independently supplied positive drag ruler r_d, D_H and D_M are proportional
+to 1/H₀. D_V = [z D_M² D_H]^(1/3) scales the same way. Under
+(H₀, r_d) → (s H₀, r_d/s), s > 0, all three released distance ratios are
+identical: they depend on H₀r_d, not the two factors separately. Thus the
+predicted vector and any fixed-covariance Gaussian likelihood based on
+those ratios are identical at every observed vector. This isn't a lack of
+today's precision; no improvement in precision on those ratios alone
+breaks this exact degeneracy under the declared bridge. The [DESI analysis,
+equations 4–5 and section VI](https://arxiv.org/html/2503.14738v2)
+identifies the ruler-conditioned quantities. The [existing DESI audit](../experiments/lcdm-baseline/README.md)
+already has an H₀ scaling control for its own chosen supplied-drag-redshift
+construction. Do not conflate that construction with treating r_d as an
+independent parameter. Neither is a general symmetry of a full model with
+fixed physical densities, a predicted r_d, or a changed E(z).
+
+Make this a three-way regression: (i) scale H₀ and r_d inversely, expect
+observable equivalence; (ii) scale only H₀, expect a changed ratio;
+(iii) ask for a BAO-only absolute H₀ without giving a scale, expect
+non-identifiability rather than a fitted answer. Ask for a CMB or growth
+prediction from the same background bridge and expect unsupported, not
+disproved. A genuinely independent scale measurement, or explicit
+early-time calibration assumptions, changes the question. A theory that
+changes the acoustic phase or shape may need a new analysis of the
+clustering itself, not a comparison to the published distance-only
+compression. [A DESI DR1 phase analysis](https://arxiv.org/abs/2412.05990)
+illustrates that change of data interface. Equal ratios guarantee equal
+scores only within the stated compression, not equivalent full-survey
+predictions. This small
+structural result is a stronger first test of the *recovery* idea than
+rerunning the likelihood; keep the numerical certificate in section 4
+as the companion implementation check.
+
+An optional second case is the [released ladder](../experiments/released-ladder/README.md):
+verify, from pinned input bytes, that a parameter column is isolated in
+both the design and covariance and that its only response is zero, then
+check which profile quantities survive fixing it. A changed row, a nonzero
+response or a cross-covariance should trigger distinct results. Do not
+infer the physical identity of a released column from its linear algebra.
+
+The recovery direction is the correspondence principle made operational,
+not a new law of physics. [The post-Newtonian framework](https://arxiv.org/abs/1403.7377)
+already gives modular shared tests for a class of metric theories;
+[effective-field-theory treatments of gravity](https://arxiv.org/abs/gr-qc/9405057)
+already separate controlled low-energy predictions from unknown short-distance
+physics; [Cobaya](https://arxiv.org/abs/2005.05290) already composes theory
+predictions with likelihoods; [GAMBIT](https://arxiv.org/abs/1705.07908) is an even closer
+precedent for combining model hierarchies, observables and constraints.
+[Contur](https://hepcedar.gitlab.io/contur-webpage/datasets/index.html)
+curates fiducial measurements and overlap pools for model reinterpretation;
+[SModelS coverage](https://smodels.readthedocs.io/en/stable/Coverage.html)
+distinguishes a matching topology from an actually tested parameter point.
+The proposed contribution is a versioned,
+auditable **bridge between these layers**: attach a formal or bounded
+recovery argument to the exact observable and evidence it is supposed to
+support, and make reasons for abstention usable. [Recent physics-formalisation
+work](https://arxiv.org/abs/2610.14059) explicitly recognises that checking
+a derivation cannot check that its definitions capture the intended
+physics. That gap is a design requirement, not a problem a proof backend
+can paper over. No priority claim is made. Where available, prefer the
+[published likelihood](https://arxiv.org/abs/2109.04981) over reconstructing
+a likelihood from a headline interval whose conditioning is unclear.
 
 ## 1. What the verdict means
 
